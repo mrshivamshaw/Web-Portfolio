@@ -1,0 +1,37 @@
+---
+title: "Building a multi-tenant deploy platform with Docker and Traefik"
+description: "How we turned natural-language prompts into live, isolated full-stack apps — each on its own subdomain — on a single VPS."
+date: "2026-09-20"
+tags: ["Docker", "Traefik", "LLMs", "Infra"]
+draft: true
+---
+
+> **Draft** — this post is a starter outline. Replace it with the full write-up.
+
+## The problem
+
+Generating code with an LLM is the easy part. Building, isolating, routing and hosting every generated app — safely, for many tenants — is where the real engineering lives.
+
+## Architecture at a glance
+
+1. A Next.js platform accepts the prompt, handles auth and payments.
+2. An LLM pipeline produces a structured MERN project.
+3. A build queue (cron-driven) packages it into a Docker image.
+4. Each tenant app runs in its own container.
+5. Traefik discovers containers via labels and routes `tenant.example.com` to them.
+
+```yaml
+labels:
+  - "traefik.enable=true"
+  - "traefik.http.routers.tenant-abc.rule=Host(`abc.example.com`)"
+```
+
+## Lessons learned
+
+- Resource limits per container are non-negotiable.
+- Clean up aggressively — idle tenants add up fast.
+- Treat LLM output as untrusted input: validate before you build.
+
+## What I'd do differently
+
+_Coming soon._

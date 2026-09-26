@@ -1,70 +1,42 @@
-# Getting Started with Create React App
+# Shivam Shaw — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio at **https://mrshivamshaw.vercel.app** — Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Motion, MDX.
 
-## Available Scripts
+## Develop
 
-In the project directory, you can run:
+```bash
+npm install
+cp .env.example .env.local   # fill in what you need (all optional)
+npm run dev                  # http://localhost:3000
+npm run build                # production build (lint + typecheck)
+```
 
-### `npm start`
+## Editing content
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Everything lives in data files — no layout code changes needed:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| What | File |
+| --- | --- |
+| Name, bio, socials, stack, marquee | `src/data/site.ts` |
+| Experience & education | `src/data/experience.ts` |
+| Projects / case studies (`/work/[slug]`) | `src/data/projects.ts` — set `draft: false` when complete |
+| Freelance sites & testimonials | `src/data/freelance.ts` — set `placeholder: false` on real entries |
+| Blog posts (`/blog/[slug]`) | `content/blog/*.mdx` — `draft: true` posts are `noindex` and excluded from RSS/sitemap |
+| Resume | `public/resume.pdf` |
+| Images | `public/images/...` |
 
-### `npm test`
+## Integrations (env vars)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Contact form** — `RESEND_API_KEY`, `CONTACT_TO_EMAIL` ([resend.com](https://resend.com)). Without it the form asks visitors to email directly.
+- **GitHub stats** — `GITHUB_TOKEN` (optional; adds yearly contribution count + higher rate limit).
+- **Spotify now playing** — `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`:
+  1. Create an app at developer.spotify.com, add redirect URI `http://127.0.0.1:3000/callback`.
+  2. Open `https://accounts.spotify.com/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http://127.0.0.1:3000/callback&scope=user-read-currently-playing%20user-read-recently-played`
+  3. Copy the `code` from the redirected URL, then exchange it:
+     `curl -X POST -u CLIENT_ID:CLIENT_SECRET -d grant_type=authorization_code -d code=CODE -d redirect_uri=http://127.0.0.1:3000/callback https://accounts.spotify.com/api/token`
+  4. Save the `refresh_token`.
+- **LeetCode** — username in `src/data/site.ts` (`handles.leetcode`), no key required.
 
-### `npm run build`
+## SEO
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Server-rendered pages, per-page metadata & canonicals, generated OG image, `sitemap.xml`, `robots.txt`, `rss.xml`, web manifest, and JSON-LD (`Person`, `WebSite`, `CreativeWork`, `BlogPosting`).
